@@ -1127,7 +1127,7 @@
 <body>
 
 <div class="top-bar">
-  Florida-Based Small Business <span class="dot">•</span> Core Merch Ships in 2–4 Days <span class="dot">•</span> Custom Studio Takes 2–3 Weeks
+  Florida-Based Small Business <span class="dot">•</span> Core Merch Ships in 2–4 Days <span id="topBarCustomNote"><span class="dot">•</span> Custom Studio Takes 2–3 Weeks</span>
 </div>
 
 <header>
@@ -1809,6 +1809,8 @@
     document.querySelectorAll('[data-page]').forEach(btn => {
       if (btn.classList.contains('nav-link')) btn.classList.toggle('active', btn.dataset.page === page);
     });
+    const customNote = document.getElementById('topBarCustomNote');
+    if (customNote) customNote.style.display = (page === 'custom') ? 'none' : '';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   document.querySelectorAll('[data-page]').forEach(el => el.addEventListener('click', () => goToPage(el.dataset.page)));
