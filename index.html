@@ -64,20 +64,7 @@
     opacity: 0.42;
     filter: brightness(1.18) saturate(1.15);
   }
-  .top-bar, main, footer { position: relative; z-index: 1; }
-
-  .top-bar {
-    background: var(--espresso);
-    border-bottom: 1px solid var(--border-gold);
-    text-align: center;
-    padding: 9px 16px;
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-    color: var(--gold-light);
-  }
-  .top-bar .dot { color: var(--crimson); margin: 0 10px; }
+  main, footer { position: relative; z-index: 1; }
 
   header {
     position: sticky;
@@ -1126,10 +1113,6 @@
 </head>
 <body>
 
-<div class="top-bar">
-  Florida-Based Small Business <span class="dot">•</span> Core Merch Ships in 2–4 Days <span id="topBarCustomNote"><span class="dot">•</span> Custom Studio Takes 2–3 Weeks</span>
-</div>
-
 <header>
   <div class="nav-inner">
     <div class="nav-group">
@@ -1809,8 +1792,6 @@
     document.querySelectorAll('[data-page]').forEach(btn => {
       if (btn.classList.contains('nav-link')) btn.classList.toggle('active', btn.dataset.page === page);
     });
-    const customNote = document.getElementById('topBarCustomNote');
-    if (customNote) customNote.style.display = (page === 'custom') ? 'none' : '';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   document.querySelectorAll('[data-page]').forEach(el => el.addEventListener('click', () => goToPage(el.dataset.page)));
