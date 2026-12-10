@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pardon My Smoke | @pardonmysmokebrand</title>
+<link rel="icon" type="image/png" href="images/pms-logo.png">
 <meta name="description" content="Premium cigar lifestyle brand | Sophistication with an urban flair | Confidence. Craftsmanship. Refined Style. PARDON MY... @pardonmysmokebrand">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="@pardonmysmokebrand">
@@ -43,6 +44,7 @@
   }
 
   body {
+    position: relative;
     background: var(--obsidian);
     color: var(--alabaster);
     line-height: 1.6;
@@ -50,6 +52,18 @@
     display: flex;
     flex-direction: column;
   }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url('images/leaf-pattern.png');
+    background-repeat: repeat;
+    background-size: 160px 140px;
+    opacity: 0.16;
+  }
+  .top-bar, main, footer { position: relative; z-index: 1; }
 
   .top-bar {
     background: var(--espresso);
@@ -108,14 +122,27 @@
     cursor: pointer;
     font-family: 'Oswald', sans-serif;
     font-weight: 700;
-    font-size: clamp(20px, 2.2vw, 27px);
+    font-size: clamp(19px, 2.1vw, 26px);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--gold-light);
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 11px;
     white-space: nowrap;
+  }
+  .header-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: contain;
+    display: block;
+    box-shadow: 0 0 14px rgba(212, 155, 56, 0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .wordmark:hover .header-logo {
+    transform: scale(1.06);
+    box-shadow: 0 0 20px rgba(212, 155, 56, 0.45);
   }
   .strike-word { position: relative; display: inline-block; }
   .strike-word::after {
@@ -163,7 +190,7 @@
 
   .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
   .section-pad { padding: 72px 0; }
-  .espresso-band { background: var(--espresso); border-top: 1px solid var(--border-gold); border-bottom: 1px solid var(--border-gold); }
+  .espresso-band { background: rgba(22, 19, 17, 0.84); border-top: 1px solid var(--border-gold); border-bottom: 1px solid var(--border-gold); }
 
   .eyebrow {
     display: inline-flex;
@@ -268,7 +295,7 @@
     position: relative;
     background:
       radial-gradient(circle at 50% 0%, rgba(212, 155, 56, 0.12), transparent 60%),
-      linear-gradient(180deg, #120F0D 0%, #0D0C0C 100%);
+      linear-gradient(180deg, rgba(18, 15, 13, 0.86) 0%, rgba(13, 12, 12, 0.82) 100%);
     border-bottom: 1px solid var(--border-gold);
     padding: 52px 0;
   }
@@ -1055,7 +1082,8 @@
     </div>
 
     <button class="wordmark" data-page="home" aria-label="Pardon My Smoke Home">
-      <span class="strike-word">Pardon</span> My Smoke
+      <img class="header-logo" src="images/pms-logo.png" alt="Pardon My Smoke Crest">
+      <span><span class="strike-word">Pardon</span> My Smoke</span>
     </button>
 
     <div class="nav-group right">
