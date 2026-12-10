@@ -492,6 +492,24 @@
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     pointer-events: none;
   }
+  .studio-back-print {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1.5px solid var(--gold-light);
+    padding: 10px 16px;
+    text-align: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    background: rgba(11, 12, 14, 0.45);
+    backdrop-filter: blur(2px);
+    display: none;
+    pointer-events: none;
+  }
   .studio-finish-pill {
     position: absolute;
     top: 14px;
@@ -1037,6 +1055,7 @@
             <img id="cStudioPhoto" class="studio-photo" src="images/hd03.jpg" alt="Custom Studio Preview">
             <span class="studio-finish-pill" id="cFinishBadge">Gold Foil</span>
             <span class="studio-initials-badge" id="cInitialsText">FL</span>
+            <div class="studio-back-print" id="cBackPrintPreview">Custom Club / Event<br>Back Print</div>
           </div>
           <div class="studio-views" id="cViewBtns">
             <button class="studio-view-btn active" data-view="front">Front View</button>
@@ -1059,11 +1078,11 @@
           <div class="ctrl-block">
             <label class="ctrl-lbl">Select Base Colorway</label>
             <div class="swatch-grid" id="cColorOpts">
-              <button class="swatch-choice" data-color="Royal Purple" data-hex="#3B1D60" data-img="images/hd01.jpg"><span class="swatch-circle" style="background:#3B1D60">✓</span>Purple</button>
-              <button class="swatch-choice" data-color="Desert Sand" data-hex="#B59B78" data-img="images/hd02.jpg"><span class="swatch-circle" style="background:#B59B78">✓</span>Sand</button>
-              <button class="swatch-choice" data-color="Crimson" data-hex="#7A1C1C" data-img="images/hd04.jpg"><span class="swatch-circle" style="background:#7A1C1C">✓</span>Crimson</button>
-              <button class="swatch-choice active" data-color="Obsidian Black" data-hex="#151518" data-img="images/hd03.jpg"><span class="swatch-circle" style="background:#151518">✓</span>Black</button>
-              <button class="swatch-choice" data-color="Olive" data-hex="#3C462E" data-img="images/te01.jpg"><span class="swatch-circle" style="background:#3C462E">✓</span>Olive</button>
+              <button class="swatch-choice" data-color="Royal Purple" data-hex="#3B1D60" data-img="images/hd01.jpg" data-back="images/hd01-back.jpg"><span class="swatch-circle" style="background:#3B1D60">✓</span>Purple</button>
+              <button class="swatch-choice" data-color="Desert Sand" data-hex="#B59B78" data-img="images/hd02.jpg" data-back="images/hd02-back.jpg"><span class="swatch-circle" style="background:#B59B78">✓</span>Sand</button>
+              <button class="swatch-choice" data-color="Crimson" data-hex="#7A1C1C" data-img="images/hd04.jpg" data-back="images/hd04-back.jpg"><span class="swatch-circle" style="background:#7A1C1C">✓</span>Crimson</button>
+              <button class="swatch-choice active" data-color="Obsidian Black" data-hex="#151518" data-img="images/hd03.jpg" data-back="images/hd03-back.jpg"><span class="swatch-circle" style="background:#151518">✓</span>Black</button>
+              <button class="swatch-choice" data-color="Olive" data-hex="#3C462E" data-img="images/te01.jpg" data-back="images/te01-back.jpg"><span class="swatch-circle" style="background:#3C462E">✓</span>Olive</button>
             </div>
           </div>
 
@@ -1539,15 +1558,24 @@
     bag.push({ title, meta, price, type: 'core', ship: 'Ready to Ship · 2–4 Days', squareLink: '' });
     updateBag(); showToast(`Added ${title} to bag`);
   };
-  window.setModalThumb = function(idx, btn) {
+  const BACK_IMAGES = {
+    hd01: 'images/hd01-back.jpg',
+    hd02: 'images/hd02-back.jpg',
+    hd03: 'images/hd03-back.jpg',
+    hd04: 'images/hd04-back.jpg',
+    te01: 'images/te01-back.jpg'
+  };
+
+  window.setModalThumb = function(idx, btn, imgSrc) {
     const img = document.querySelector('#modalVisual .modal-photo');
     document.querySelectorAll('#modalVisual .modal-thumb').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     if (!img) return;
+    if (imgSrc) img.setAttribute('src', imgSrc);
     const styles = [
       { transform: 'scale(1)', filter: 'none' },
+      { transform: 'scale(1)', filter: 'none' },
       { transform: 'scale(1.38)', filter: 'contrast(1.06)' },
-      { transform: 'scale(1.18) translateY(-6%)', filter: 'brightness(1.05)' },
       { transform: 'scale(1.55) translateY(8%)', filter: 'contrast(1.1)' }
     ];
     const s = styles[idx] || styles[0];
@@ -1566,13 +1594,14 @@
     const sz = pickedSize[id] || 'OS';
     const price = (sz === '2XL' || sz === '3XL') ? p.price + 4 : p.price;
     const soldOut = p.stock <= 0;
+    const backSrc = BACK_IMAGES[p.id] || p.image;
     document.getElementById('modalBreadcrumb').textContent = `STREETWEAR / ${p.catLabel.toUpperCase()} / ${p.name.toUpperCase()}`;
     const thumbsHtml = p.image ? `
       <div class="modal-thumbs">
-        <button class="modal-thumb active" onclick="setModalThumb(0, this)" title="Front View"><img src="${p.image}" alt="Front"></button>
-        <button class="modal-thumb" onclick="setModalThumb(1, this)" title="Logo Detail"><img src="${p.image}" style="transform:scale(1.4);" alt="Detail"></button>
-        <button class="modal-thumb" onclick="setModalThumb(2, this)" title="Upper Fit"><img src="${p.image}" style="transform:scale(1.2) translateY(-8%);" alt="Fit"></button>
-        <button class="modal-thumb" onclick="setModalThumb(3, this)" title="Fabric Texture"><img src="${p.image}" style="transform:scale(1.6) translateY(10%);" alt="Fabric"></button>
+        <button class="modal-thumb active" onclick="setModalThumb(0, this, '${p.image}')" title="Front View"><img src="${p.image}" alt="Front"></button>
+        <button class="modal-thumb" onclick="setModalThumb(1, this, '${backSrc}')" title="Back View"><img src="${backSrc}" alt="Back"></button>
+        <button class="modal-thumb" onclick="setModalThumb(2, this, '${p.image}')" title="Logo Detail"><img src="${p.image}" style="transform:scale(1.4);" alt="Detail"></button>
+        <button class="modal-thumb" onclick="setModalThumb(3, this, '${p.image}')" title="Fabric Texture"><img src="${p.image}" style="transform:scale(1.6) translateY(10%);" alt="Fabric"></button>
       </div>` : '';
     document.getElementById('modalVisual').innerHTML = `<div style="width:100%;overflow:hidden;">${renderProductVisual(p, 240, true)}</div>${thumbsHtml}`;
     const squareBtn = (!soldOut && p.squareLink)
@@ -1614,16 +1643,18 @@
     btn.classList.add('active'); renderGrids(btn.dataset.cat);
   }));
 
-  const cs = { base: 'Heavyweight Hoodie', basePrice: 95, color: 'Obsidian Black', hex: '#151518', img: 'images/hd03.jpg', finish: 'Gold Foil', stroke: '#D49B38', initials: 'FL', backPrint: false, giftBox: false, view: 'front' };
+  const cs = { base: 'Heavyweight Hoodie', basePrice: 95, color: 'Obsidian Black', hex: '#151518', img: 'images/hd03.jpg', backImg: 'images/hd03-back.jpg', finish: 'Gold Foil', stroke: '#D49B38', initials: 'FL', backPrint: false, giftBox: false, view: 'front' };
   function syncCustom() {
     const photo = document.getElementById('cStudioPhoto');
+    const isBack = cs.view === 'back';
     if (photo) {
-      if (photo.getAttribute('src') !== cs.img) photo.setAttribute('src', cs.img);
+      const targetSrc = isBack ? cs.backImg : cs.img;
+      if (photo.getAttribute('src') !== targetSrc) photo.setAttribute('src', targetSrc);
       const viewMap = {
         front: 'scale(1)',
-        back: 'scale(1.04) scaleX(-1)',
+        back: 'scale(1)',
         zoom: 'scale(1.45)',
-        rotate: 'scale(1.12) rotate(-2deg)'
+        rotate: 'scale(1.08) rotate(-1.5deg)'
       };
       photo.style.transform = viewMap[cs.view] || 'scale(1)';
     }
@@ -1631,10 +1662,17 @@
     if (initEl) {
       initEl.textContent = cs.initials.trim();
       initEl.style.color = cs.stroke;
+      initEl.style.display = isBack ? 'none' : 'block';
+    }
+    const backPrintEl = document.getElementById('cBackPrintPreview');
+    if (backPrintEl) {
+      backPrintEl.style.display = (isBack && cs.backPrint) ? 'block' : 'none';
+      backPrintEl.style.borderColor = cs.stroke;
+      backPrintEl.style.color = cs.stroke;
     }
     const badgeEl = document.getElementById('cFinishBadge');
     if (badgeEl) {
-      badgeEl.textContent = cs.finish;
+      badgeEl.textContent = isBack ? 'Back View · ' + cs.finish : cs.finish;
       badgeEl.style.color = cs.stroke;
     }
     const total = cs.basePrice + 15 + (cs.initials.trim() ? 12 : 0) + (cs.backPrint ? 20 : 0) + (cs.giftBox ? 10 : 0);
@@ -1649,7 +1687,7 @@
   }));
   document.querySelectorAll('#cColorOpts .swatch-choice').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('#cColorOpts .swatch-choice').forEach(x => x.classList.remove('active'));
-    b.classList.add('active'); cs.color = b.dataset.color; cs.hex = b.dataset.hex; cs.img = b.dataset.img; syncCustom();
+    b.classList.add('active'); cs.color = b.dataset.color; cs.hex = b.dataset.hex; cs.img = b.dataset.img; cs.backImg = b.dataset.back; syncCustom();
   }));
   document.querySelectorAll('#cFinishOpts .finish-pill').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('#cFinishOpts .finish-pill').forEach(x => x.classList.remove('active'));
